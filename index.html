@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>냉매용 펌프 기술 교육자료 — ES연구소</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap');
+
+  :root {
+    --bg:        #0d1117;
+    --bg2:       #161b22;
+    --bg3:       #1c2230;
+    --border:    #2a3340;
+    --accent1:   #00a8e8;   /* LG blue */
+    --accent2:   #4ecdc4;   /* teal */
+    --accent3:   #f7c59f;   /* warm amber */
+    --accent4:   #a8e6cf;   /* mint */
+    --text:      #e6edf3;
+    --text2:     #8b949e;
+    --text3:     #c9d1d9;
+    --red:       #ff6b6b;
+    --green:     #56d364;
+    --yellow:    #e3b341;
+    --purple:    #bc8cff;
+    --radius:    10px;
+    --mono:      'JetBrains Mono', monospace;
+    --sans:      'Noto Sans KR', 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 2rem;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-right: 2.5rem;
+    white-space: nowrap;
+  }
+  nav a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 0 1rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--text); border-color: var(--accent1); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    max-width: 960px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 span { color: var(--accent1); }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 640px;
+    margin-bottom: 2rem;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: .25rem .9rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent3);
+    letter-spacing: .05em;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-top: 5rem;
+    padding-top: 1rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: .1em;
+  }
+  .section-header h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: var(--accent1); }
+  .card-icon { font-size: 1.6rem; margin-bottom: .8rem; }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: .5rem;
+    color: var(--text);
+  }
+  .card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .card-tag {
+    display: inline-block;
+    margin-top: .8rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    background: rgba(78,205,196,.08);
+    border: 1px solid rgba(78,205,196,.2);
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--bg3);
+    color: var(--accent1);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: .65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text3);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+  .good  { color: var(--green); font-weight: 500; }
+  .warn  { color: var(--yellow); font-weight: 500; }
+  .bad   { color: var(--red); font-weight: 500; }
+
+  /* ── FORMULA BOX ── */
+  .formula-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent1);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    margin: 1.2rem 0;
+  }
+  .formula-block .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: .8rem;
+  }
+  .formula {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--accent3);
+    line-height: 2;
+    overflow-x: auto;
+  }
+  .formula .comment {
+    color: var(--text2);
+    font-size: 12px;
+  }
+  .formula .var { color: var(--accent1); }
+  .formula .unit { color: var(--purple); font-size: 12px; }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: rgba(0,168,232,.07);
+    border: 1px solid rgba(0,168,232,.2);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.4rem;
+    font-size: 13.5px;
+    color: var(--text3);
+    margin: 1.2rem 0;
+  }
+  .info-box strong { color: var(--accent1); }
+  .warn-box {
+    background: rgba(227,179,65,.07);
+    border: 1px solid rgba(227,179,65,.25);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.4rem;
+    font-size: 13.5px;
+    color: var(--text3);
+    margin: 1.2rem 0;
+  }
+  .warn-box strong { color: var(--yellow); }
+
+  /* ── SVG CHARTS ── */
+  .chart-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .chart-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  /* ── AFFINITY ── */
+  .affinity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .affinity-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .affinity-card .law-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: .1em;
+    margin-bottom: .5rem;
+  }
+  .affinity-card .law-eq {
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--accent3);
+    margin: .6rem 0;
+  }
+  .affinity-card .law-desc { font-size: 12px; color: var(--text2); }
+
+  /* ── TWO COLUMN ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.2rem 0; }
+
+  /* ── STEP ── */
+  .step-list { counter-reset: step; list-style: none; margin: 1.2rem 0; }
+  .step-list li {
+    counter-increment: step;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .step-list li::before {
+    content: counter(step);
+    background: var(--accent1);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: .2rem;
+    flex-shrink: 0;
+  }
+  .step-list li .step-body { font-size: 13.5px; color: var(--text3); }
+  .step-list li .step-body strong { color: var(--text); }
+
+  /* ── REFRIGERANT PROP TABLE ── */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .ref-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .ref-card-head {
+    padding: .8rem 1.1rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+  .ref-card-body { padding: .8rem 1.1rem; }
+  .ref-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .ref-row:last-child { border-bottom: none; }
+  .ref-row .rkey { color: var(--text2); }
+  .ref-row .rval { font-family: var(--mono); font-size: 12px; }
+
+  /* ── DRIVER COMPARE ── */
+  .driver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.5rem 0; }
+  .driver-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .driver-head {
+    padding: .9rem 1.2rem;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .driver-body { padding: 1rem 1.2rem; }
+  .driver-body li { font-size: 13px; color: var(--text3); margin-bottom: .5rem; list-style: none; padding-left: 1rem; position: relative; }
+  .driver-body li::before { content: '›'; position: absolute; left: 0; color: var(--accent1); }
+
+  /* ── FREQ DETECT ── */
+  .freq-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .freq-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    border-top: 2px solid var(--accent2);
+  }
+  .freq-card h4 { font-size: 13px; font-weight: 600; margin-bottom: .5rem; }
+  .freq-card p { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .freq-card .badge {
+    margin-top: .8rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--purple);
+  }
+
+  h3.sub { font-size: 15px; font-weight: 600; color: var(--text); margin: 2rem 0 1rem; }
+  p.body { font-size: 14px; color: var(--text3); margin-bottom: 1rem; }
+
+  @media (max-width: 640px) {
+    .two-col, .affinity-grid, .ref-grid, .driver-grid { grid-template-columns: 1fr; }
+    nav a { display: none; }
+    nav a:nth-child(-n+4) { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ES Lab · Pump</div>
+  <a href="#types">펌프 종류</a>
+  <a href="#curve">성능 곡선</a>
+  <a href="#npsh">NPSH</a>
+  <a href="#driver">드라이버</a>
+  <a href="#spec-guide">실무 선정</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-tag">ES연구소 · 기술 교육자료 · 2025</div>
+  <h1>냉매용 <span>펌프</span> 기술<br>교육 가이드</h1>
+  <p class="hero-desc">
+    Two-phase 액냉 시스템에 사용되는 펌프의 종류·성능 곡선·흡입 수두 이론,
+    그리고 VFD/BLDC 드라이버와 주파수 측정 기술까지 설명·수식 중심으로 정리합니다.
+  </p>
+  <div class="pill-row">
+    <span class="pill">R-1336mzz(E)</span>
+    <span class="pill">R-1233zd(E)</span>
+    <span class="pill">R-515B</span>
+    <span class="pill">Two-phase Loop</span>
+    <span class="pill">3 kW / ch</span>
+  </div>
+</header>
+
+<main class="main">
+
+<section class="section" id="types">
+  <div class="section-header">
+    <span class="section-num">SECTION 01</span>
+    <h2>냉매용 펌프 종류 및 특성</h2>
+  </div>
+
+  <p class="body">냉매용 펌프는 일반 수냉 펌프와 달리 <strong>낮은 점도, 높은 증기압, 낮은 윤활성</strong>을 가진 작동 유체를 다루며, 누설 방지와 캐비테이션 내성이 핵심 선정 기준이 됩니다.</p>
+
+  <h3 class="sub">1-1. 원심 펌프 (Centrifugal Pump)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>표준 원심 펌프</h3>
+      <p>임펠러가 회전하며 유체에 운동에너지를 부여. 샤프트 씰(mechanical seal)이 외부에 노출되어 냉매 누설 위험이 있음. 냉매 루프에서는 Canned Motor 또는 Mag-drive 방식으로 대체.</p>
+      <span class="card-tag">shaft seal 위험</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧲</div>
+      <h3>캔드 모터 펌프 (Canned Motor)</h3>
+      <p>모터 로터와 임펠러가 밀폐된 캔(can) 안에 봉입. 완전 밀봉(hermetic sealing)으로 냉매 누설 Zero. 냉매 자체가 모터 냉각·윤활. 두상 루프 적합도 ★★★★★</p>
+      <span class="card-tag">Hermetic · Zero Leakage</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔵</div>
+      <h3>마그네틱 드라이브 펌프 (Mag-Drive)</h3>
+      <p>외부 자석과 내부 자석의 자기력으로 동력 전달. 씰 불필요. 단, 높은 토크에서 자석 디커플링(slip) 위험. 중·소유량 냉매 루프에 적합.</p>
+      <span class="card-tag">Sealless · Slip 주의</span>
+    </div>
+  </div>
+
+  <h3 class="sub">1-2. 용적형 펌프 (Positive Displacement)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>기어 펌프 (Gear Pump)</h3>
+      <p>외접/내접 기어의 맞물림으로 정량 송출. 유량이 회전수에 비례하며 압력 맥동이 발생. 점도가 매우 낮은 냉매에서 누설량(volumetric loss) 증가 우려.</p>
+      <span class="card-tag">정량 송출 · 저점도 취약</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔀</div>
+      <h3>다이어프램 펌프</h3>
+      <p>탄성 다이어프램의 왕복운동으로 유체 이송. 완전 격리형으로 화학적 적합성 우수. 냉매 루프에서는 소유량 정밀 제어에 사용.</p>
+      <span class="card-tag">화학적 격리 · 소유량</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔩</div>
+      <h3>스크류/피스톤 펌프</h3>
+      <p>고압 생성에 유리하나 냉매 루프에서는 일반적으로 사용 빈도 낮음. 고압 실험용 리그에서 부분 적용.</p>
+      <span class="card-tag">고압 전용</span>
+    </div>
+  </div>
+
+  <h3 class="sub">1-3. 펌프 방식 비교표</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>캔드모터 원심</th>
+          <th>Mag-Drive 원심</th>
+          <th>기어 펌프</th>
+          <th>다이어프램</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>누설 위험</td>
+          <td class="good">없음 (Zero)</td>
+          <td class="good">없음</td>
+          <td class="warn">낮음 (간극 누설)</td>
+          <td class="good">없음</td>
+        </tr>
+        <tr>
+          <td>냉매 윤활 의존</td>
+          <td class="warn">필요 (베어링)</td>
+          <td class="good">불필요</td>
+          <td class="bad">강하게 의존</td>
+          <td class="good">불필요</td>
+        </tr>
+        <tr>
+          <td>저점도 냉매 적합성</td>
+          <td class="good">우수</td>
+          <td class="good">우수</td>
+          <td class="bad">취약</td>
+          <td class="good">우수</td>
+        </tr>
+        <tr>
+          <td>유량 가변성</td>
+          <td class="good">넓은 범위</td>
+          <td class="good">넓은 범위</td>
+          <td class="warn">회전수 비례</td>
+          <td class="bad">좁음</td>
+        </tr>
+        <tr>
+          <td>두상 루프 적합성</td>
+          <td class="good">★★★★★</td>
+          <td class="good">★★★★☆</td>
+          <td class="bad">★★☆☆☆</td>
+          <td class="warn">★★★☆☆</td>
+        </tr>
+        <tr>
+          <td>캐비테이션 내성</td>
+          <td class="warn">보통</td>
+          <td class="warn">보통</td>
+          <td class="bad">낮음</td>
+          <td class="good">높음</td>
+        </tr>
+        <tr>
+          <td>유지보수</td>
+          <td class="good">낮음</td>
+          <td class="good">낮음</td>
+          <td class="warn">중간</td>
+          <td class="warn">중간</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">1-4. 대상 냉매 물성 (40°C 기준)</h3>
+  <p class="body" style="font-size:12.5px; color:var(--text2);">CoolProp 7.2.0 EOS 기준 (R-1336mzz(E): Akasaka 2023 EOS). dT/dP는 포화선 기울기로 NPSH·과냉 환산에 사용됩니다.</p>
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-card-head" style="background:rgba(0,168,232,.12); color:var(--accent1);">
+        R-1336mzz(E)
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-row"><span class="rkey">비점 (1 atm)</span><span class="rval" style="color:var(--accent1);">7.9 °C</span></div>
+        <div class="ref-row"><span class="rkey">포화압 @ 40°C</span><span class="rval">3.18 bar</span></div>
+        <div class="ref-row"><span class="rkey">액밀도 @ 40°C</span><span class="rval">1,278 kg/m³</span></div>
+        <div class="ref-row"><span class="rkey">동점도 @ 40°C</span><span class="rval">~0.21 mm²/s<sup>†</sup></span></div>
+        <div class="ref-row"><span class="rkey">dT/dP @ 40°C</span><span class="rval">10.0 K/bar</span></div>
+        <div class="ref-row"><span class="rkey">GWP (AR5)</span><span class="rval" style="color:var(--green);">18</span></div>
+        <div class="ref-row"><span class="rkey">펌프 적합성</span><span class="rval" style="color:var(--green);">우수</span></div>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-card-head" style="background:rgba(78,205,196,.1); color:var(--accent2);">
+        R-1233zd(E)
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-row"><span class="rkey">비점 (1 atm)</span><span class="rval" style="color:var(--accent2);">18.3 °C</span></div>
+        <div class="ref-row"><span class="rkey">포화압 @ 40°C</span><span class="rval">2.16 bar</span></div>
+        <div class="ref-row"><span class="rkey">액밀도 @ 40°C</span><span class="rval">1,226 kg/m³</span></div>
+        <div class="ref-row"><span class="rkey">동점도 @ 40°C</span><span class="rval">0.31 mm²/s</span></div>
+        <div class="ref-row"><span class="rkey">dT/dP @ 40°C</span><span class="rval">14.5 K/bar</span></div>
+        <div class="ref-row"><span class="rkey">GWP (AR5)</span><span class="rval" style="color:var(--green);">1</span></div>
+        <div class="ref-row"><span class="rkey">펌프 적합성</span><span class="rval" style="color:var(--green);">우수</span></div>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-card-head" style="background:rgba(247,197,159,.1); color:var(--accent3);">
+        R-515B<sup>‡</sup>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-row"><span class="rkey">비점 (1 atm)</span><span class="rval" style="color:var(--accent3);">−19.0 °C</span></div>
+        <div class="ref-row"><span class="rkey">포화압 @ 40°C</span><span class="rval">7.67 bar</span></div>
+        <div class="ref-row"><span class="rkey">액밀도 @ 40°C</span><span class="rval">1,112 kg/m³</span></div>
+        <div class="ref-row"><span class="rkey">동점도 @ 40°C</span><span class="rval">0.14 mm²/s</span></div>
+        <div class="ref-row"><span class="rkey">dT/dP @ 40°C</span><span class="rval">4.80 K/bar</span></div>
+        <div class="ref-row"><span class="rkey">GWP (AR5)</span><span class="rval" style="color:var(--yellow);">~293</span></div>
+        <div class="ref-row"><span class="rkey">펌프 적합성</span><span class="rval" style="color:var(--yellow);">주의 (高증기압)</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="body" style="font-size:11.5px; color:var(--text2); margin-top:.6rem;">
+    <sup>†</sup> R-1336mzz(E)는 CoolProp 점도 모델 부재 → Chemours/HFO 트렌드 기반 문헌 추정값.
+    <sup>‡</sup> R-515B(R-1234ze(E)/R-227ea 91.1/8.9 wt%, azeotrope)는 binary 데이터 부재로 주성분 R-1234ze(E) 기반 근사.
+  </p>
+
+  <div class="warn-box">
+    <strong>⚠️ 냉매 선정 시 펌프 영향 포인트 (재계산 반영)</strong><br>
+    상압(1 atm) 운전 여유도 순서는 <strong>R-1233zd(E) (NBP 18.3°C) &gt; R-1336mzz(E) (7.9°C) &gt; R-515B (−19.0°C)</strong>입니다.
+    R-1336mzz(E)는 흔히 "저압 냉매"로 알려져 있으나 (E) 이성질체는 40°C에서 3.18 bar로 상압을 상회하므로, NPSHA 설계 시 가압 운전 가정이 필요합니다.
+    R-515B는 40°C 7.67 bar로 가장 높아 흡입부 압력 확보가 핵심 제약입니다.
+  </div>
+</section>
+
+
+<section class="section" id="curve">
+  <div class="section-header">
+    <span class="section-num">SECTION 02</span>
+    <h2>펌프 성능 곡선</h2>
+  </div>
+
+  <p class="body">펌프 성능 곡선(Pump Characteristic Curve)은 유량(Q)에 따른 양정(H), 효율(η), 동력(P)의 관계를 나타냅니다. 시스템 저항 곡선과의 교차점이 운전점(Operating Point)이 됩니다.</p>
+
+  <div class="chart-wrap">
+    <div class="chart-title">H-Q CURVE · η-Q CURVE · SYSTEM CURVE (개념도)</div>
+    <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <defs>
+        <pattern id="grid" width="60" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 40" fill="none" stroke="#2a3340" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect x="60" y="20" width="560" height="240" fill="url(#grid)" rx="4"/>
+      <rect x="60" y="20" width="560" height="240" fill="none" stroke="#2a3340" stroke-width="1" rx="4"/>
+
+      <line x1="60" y1="260" x2="630" y2="260" stroke="#8b949e" stroke-width="1.5"/>
+      <line x1="60" y1="20"  x2="60"  y2="260" stroke="#8b949e" stroke-width="1.5"/>
+      <line x1="630" y1="20" x2="630" y2="260" stroke="#8b949e" stroke-width="1" stroke-dasharray="4,2"/>
+
+      <text x="60"  y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">0</text>
+      <text x="155" y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">20</text>
+      <text x="250" y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">40</text>
+      <text x="345" y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">60</text>
+      <text x="440" y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">80</text>
+      <text x="535" y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">100</text>
+      <text x="630" y="278" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono,monospace">120</text>
+      <text x="345" y="298" fill="#8b949e" font-size="11" text-anchor="middle" font-family="Noto Sans KR,sans-serif">유량 Q [L/min]</text>
+
+      <text x="52" y="264" fill="#8b949e" font-size="10" text-anchor="end" font-family="JetBrains Mono,monospace">0</text>
+      <text x="52" y="204" fill="#8b949e" font-size="10" text-anchor="end" font-family="JetBrains Mono,monospace">3</text>
+      <text x="52" y="144" fill="#8b949e" font-size="10" text-anchor="end" font-family="JetBrains Mono,monospace">6</text>
+      <text x="52" y="84"  fill="#8b949e" font-size="10" text-anchor="end" font-family="JetBrains Mono,monospace">9</text>
+      <text x="52" y="24"  fill="#8b949e" font-size="10" text-anchor="end" font-family="JetBrains Mono,monospace">12</text>
+      <text x="20" y="144" fill="#00a8e8" font-size="11" text-anchor="middle" font-family="Noto Sans KR,sans-serif" transform="rotate(-90,20,144)">양정 H [m]</text>
+
+      <text x="640" y="264" fill="#4ecdc4" font-size="10" text-anchor="start" font-family="JetBrains Mono,monospace">0%</text>
+      <text x="640" y="204" fill="#4ecdc4" font-size="10" text-anchor="start" font-family="JetBrains Mono,monospace">25%</text>
+      <text x="640" y="144" fill="#4ecdc4" font-size="10" text-anchor="start" font-family="JetBrains Mono,monospace">50%</text>
+      <text x="640" y="84"  fill="#4ecdc4" font-size="10" text-anchor="start" font-family="JetBrains Mono,monospace">75%</text>
+      <text x="640" y="24"  fill="#4ecdc4" font-size="10" text-anchor="start" font-family="JetBrains Mono,monospace">100%</text>
+
+      <polyline points="60,30 153,36 247,56 340,88 433,132 527,190 597,241"
+        fill="none" stroke="#00a8e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <polyline points="60,260 153,194 247,127 340,86 433,73 527,86 597,114"
+        fill="none" stroke="#4ecdc4" stroke-width="2" stroke-dasharray="6,3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <polyline points="60,220 153,215 247,198 340,171 433,132 527,83 597,39"
+        fill="none" stroke="#f7c59f" stroke-width="2" stroke-dasharray="4,4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <circle cx="433" cy="73" r="7" fill="none" stroke="#a8e6cf" stroke-width="2"/>
+      <circle cx="433" cy="73" r="3" fill="#a8e6cf"/>
+
+      <circle cx="433" cy="132" r="7" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+      <circle cx="433" cy="132" r="3" fill="#ff6b6b"/>
+
+      <line x1="433" y1="132" x2="433" y2="260" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+      <line x1="60"  y1="132" x2="433" y2="132" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+      <rect x="408" y="26" width="200" height="78" fill="#161b22" fill-opacity="0.95" rx="6"/>
+      <line x1="420" y1="42" x2="444" y2="42" stroke="#00a8e8" stroke-width="2.5"/>
+      <text x="450" y="46" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">H-Q 곡선 (펌프 양정)</text>
+      <line x1="420" y1="60" x2="444" y2="60" stroke="#4ecdc4" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="450" y="64" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">η-Q 곡선 (효율)</text>
+      <line x1="420" y1="78" x2="444" y2="78" stroke="#f7c59f" stroke-width="2" stroke-dasharray="4,4"/>
+      <text x="450" y="82" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">시스템 저항 곡선</text>
+      <circle cx="432" cy="96" r="4" fill="#ff6b6b"/>
+      <text x="450" y="100" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">운전점 (OP)</text>
+
+      <text x="418" y="66" fill="#a8e6cf" font-size="10" font-family="JetBrains Mono,monospace" text-anchor="end">BEP</text>
+      <text x="442" y="128" fill="#ff6b6b" font-size="10" font-family="JetBrains Mono,monospace">OP</text>
+    </svg>
+  </div>
+
+  <h3 class="sub">2-1. 주요 성능 관계식</h3>
+
+  <div class="formula-block">
+    <div class="label">수력 동력 (Hydraulic Power)</div>
+    <div class="formula">
+      P<span style="font-size:11px">h</span> = ρ · g · Q · H<br>
+      <span class="comment">// ρ: 밀도 [kg/m³], g: 중력가속도 [m/s²], Q: 유량 [m³/s], H: 양정 [m]</span>
+    </div>
+  </div>
+
+  <div class="formula-block">
+    <div class="label">축 동력 (Shaft Power)</div>
+    <div class="formula">
+      P<span style="font-size:11px">s</span> = P<span style="font-size:11px">h</span> / η<span style="font-size:11px">p</span> = (ρ · g · Q · H) / η<span style="font-size:11px">p</span><br>
+      <span class="comment">// η_p: 펌프 효율 (0.3 ~ 0.8), BEP에서 최대</span>
+    </div>
+  </div>
+
+  <div class="formula-block">
+    <div class="label">비속도 (Specific Speed) — 펌프 형식 판별</div>
+    <div class="formula">
+      N<span style="font-size:11px">s</span> = N · Q<sup>0.5</sup> / H<sup>0.75</sup><br>
+      <span class="comment">// N [rpm], Q [m³/min], H [m]</span><br>
+      <span class="comment">// Ns &lt; 100: 원심(고양정), 100~300: 사류, &gt;300: 축류(고유량)</span>
+    </div>
+  </div>
+
+  <h3 class="sub">2-2. 시스템 저항 곡선</h3>
+  <div class="formula-block">
+    <div class="label">시스템 곡선 방정식</div>
+    <div class="formula">
+      H<span style="font-size:11px">sys</span> = H<span style="font-size:11px">static</span> + R · Q²<br>
+      <span class="comment">// H_static: 정적 양정 [m] (높이차 + 배관 고정 압손)</span><br>
+      <span class="comment">// R: 시스템 저항 계수 [m/(m³/s)²]</span><br>
+      <span class="comment">// R·Q²: 배관 마찰손실 + 부속류 압손 (유량² 비례)</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>운전점 결정 원리</strong><br>
+    펌프 H-Q 곡선과 시스템 곡선이 만나는 점이 실제 운전점입니다. 유량이 늘수록 배관 저항이 Q²에 비례하여 증가하고, 펌프 양정은 감소하여 자연적으로 평형에 이릅니다.
+  </div>
+
+  <h3 class="sub">2-2b. 펌프 형식에 따른 성능 곡선 차이</h3>
+  <p class="body">성능 곡선의 <strong>형태 자체가 펌프 형식에 따라 근본적으로 다릅니다.</strong> 같은 원심펌프라도 임펠러 설계에 따라 가파른(steep) 곡선과 평탄한(flat) 곡선으로 나뉘며, 용적형(기어·다이어프램)은 거의 수직선에 가깝습니다. 이 곡선 형태는 뒤에서 다룰 <strong>Ledinegg 불안정(3-6)</strong>과 직결됩니다.</p>
+
+  <div class="chart-wrap">
+    <div class="chart-title">PUMP TYPE vs H-Q CURVE SHAPE</div>
+    <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <line x1="70" y1="250" x2="660" y2="250" stroke="#8b949e" stroke-width="1.5"/>
+      <line x1="70" y1="40"  x2="70"  y2="250" stroke="#8b949e" stroke-width="1.5"/>
+      <text x="365" y="285" fill="#8b949e" font-size="11" text-anchor="middle" font-family="Noto Sans KR,sans-serif">유량 Q →</text>
+      <text x="30" y="145" fill="#8b949e" font-size="11" text-anchor="middle" font-family="Noto Sans KR,sans-serif" transform="rotate(-90,30,145)">양정 H →</text>
+
+      <polyline points="70,40 127,42 184,48 241,59 298,74 355,92 412,116 469,143 526,174 583,210 640,250"
+        fill="none" stroke="#00a8e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="600" y="240" fill="#00a8e8" font-size="11" font-family="Noto Sans KR,sans-serif" text-anchor="end">가파른 원심</text>
+
+      <polyline points="70,82 127,84 184,86 241,90 298,95 355,102 412,111 469,124 526,141 583,162 640,187"
+        fill="none" stroke="#f7c59f" stroke-width="2.5" stroke-dasharray="7,3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="600" y="180" fill="#f7c59f" font-size="11" font-family="Noto Sans KR,sans-serif" text-anchor="end">평탄한 원심</text>
+
+      <polyline points="446,58 469,145 480,232"
+        fill="none" stroke="#bc8cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="430" y="48" fill="#bc8cff" font-size="11" font-family="Noto Sans KR,sans-serif" text-anchor="middle">용적형</text>
+      <text x="455" y="64" fill="#bc8cff" font-size="10" font-family="Noto Sans KR,sans-serif" text-anchor="middle">(기어/다이어프램)</text>
+
+      <text x="250" y="150" fill="#56d364" font-size="10" font-family="JetBrains Mono,monospace">|∂H/∂Q| 大 → 안정</text>
+      <text x="300" y="118" fill="#e3b341" font-size="10" font-family="JetBrains Mono,monospace">|∂H/∂Q| 小 → 불안정 위험</text>
+    </svg>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>펌프 형식</th>
+          <th>H-Q 곡선 형태</th>
+          <th>유량–양정 민감도</th>
+          <th>Q 결정 주체</th>
+          <th>Ledinegg 안정성</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>원심 (가파른 곡선)</td>
+          <td>우하향 급경사</td>
+          <td>유량 변화에 양정 민감</td>
+          <td>곡선∩시스템 교차</td>
+          <td class="good">안정 (∂H/∂Q 큼)</td>
+        </tr>
+        <tr>
+          <td>원심 (평탄한 곡선)</td>
+          <td>우하향 완만</td>
+          <td>유량 변화에 양정 둔감</td>
+          <td>곡선∩시스템 교차</td>
+          <td class="warn">불안정 위험</td>
+        </tr>
+        <tr>
+          <td>용적형 (기어)</td>
+          <td>거의 수직선</td>
+          <td>압력 무관 정량 송출</td>
+          <td>회전수가 Q 고정</td>
+          <td class="good">유량 고정으로 강인</td>
+        </tr>
+        <tr>
+          <td>다이어프램</td>
+          <td>수직선 (맥동 동반)</td>
+          <td>정량 송출</td>
+          <td>회전수가 Q 고정</td>
+          <td class="good">강인 (맥동 주의)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 두상 루프 설계 함의</strong><br>
+    병렬 채널 두상 냉각에서는 <strong>가파른 H-Q 곡선</strong>이 유리합니다. 채널 압력강하가 유량에 따라 변동해도 펌프 양정이 민감하게 반응(∂H/∂Q 큼)하여 유량 재분배를 억제하기 때문입니다. 평탄한 곡선은 작은 압력 변동에도 유량이 크게 흔들려 Ledinegg 불안정·채널 간 maldistribution을 키울 수 있습니다.
+  </div>
+
+  <h3 class="sub">2-3. 친화 법칙 (Affinity Laws)</h3>
+  <p class="body">펌프의 회전수(N) 또는 임펠러 직경(D)이 변할 때 성능 변화를 예측하는 법칙입니다.</p>
+
+  <div class="affinity-grid">
+    <div class="affinity-card">
+      <div class="law-num">AFFINITY LAW 1</div>
+      <div class="law-eq">Q₂/Q₁ = N₂/N₁</div>
+      <div class="law-desc" style="color:var(--accent1);">유량 ∝ 회전수 (1승)</div>
+    </div>
+    <div class="affinity-card">
+      <div class="law-num">AFFINITY LAW 2</div>
+      <div class="law-eq">H₂/H₁ = (N₂/N₁)²</div>
+      <div class="law-desc" style="color:var(--accent2);">양정 ∝ 회전수² (2승)</div>
+    </div>
+    <div class="affinity-card">
+      <div class="law-num">AFFINITY LAW 3</div>
+      <div class="law-eq">P₂/P₁ = (N₂/N₁)³</div>
+      <div class="law-desc" style="color:var(--accent3);">동력 ∝ 회전수³ (3승)</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠️ 에너지 절감 효과</strong><br>
+    회전수를 80%로 낮추면 → 유량 80%, 양정 64%, 동력 <strong>51.2%</strong>로 감소합니다. 냉각 부하가 줄었을 때 VFD/BLDC 속도 제어의 에너지 효과가 매우 큰 이유입니다.
+  </div>
+</section>
+
+
+<section class="section" id="npsh">
+  <div class="section-header">
+    <span class="section-num">SECTION 03</span>
+    <h2>필요 흡입 수두 / 유효 흡입 수두</h2>
+  </div>
+
+  <p class="body">펌프 흡입부에서 유체의 압력이 포화 증기압 이하로 떨어지면 기화(캐비테이션)가 발생합니다. 이를 정량화한 지표가 NPSH(Net Positive Suction Head)입니다.</p>
+
+  <h3 class="sub">3-1. 캐비테이션 메커니즘</h3>
+
+  <ul class="step-list">
+    <li><div class="step-body"><strong>압력 강하:</strong> 임펠러 흡입 날개 앞쪽에서 유속 증가 → 베르누이 원리에 의해 국부 압력 강하</div></li>
+    <li><div class="step-body"><strong>기포 생성:</strong> 국부 정압 P_local ≤ P_sat(T_local) 조건에서 냉매 기포 핵 생성 (Nucleation). 여기서 P_sat는 <strong>그 지점 유동 액의 국부 온도</strong>에 대응하는 포화압이며, 시스템 평균 온도가 아닙니다.</div></li>
+    <li><div class="step-body"><strong>기포 붕괴:</strong> 기포가 고압 영역으로 이동하면 순간 붕괴 → 수천 기압의 미세 충격파 발생</div></li>
+    <li><div class="step-body"><strong>손상·소음:</strong> 임펠러 표면 침식(erosion), 진동, 소음, 양정 급감 (H-Q 곡선 붕괴)</div></li>
+  </ul>
+
+  <h3 class="sub">3-2. NPSHR vs NPSHA 정의</h3>
+  <div class="two-col">
+    <div class="formula-block" style="border-left-color:var(--red)">
+      <div class="label" style="color:var(--red);">NPSHR — Required (펌프 고유값)</div>
+      <div class="formula" style="font-size:13px">
+        <span class="comment">// 제조사가 제공하는 필요 흡입 수두</span><br>
+        <span class="comment">// 3% 양정 강하 기준 (ANSI/HI 기준)</span><br>
+        <span class="comment">// 유량 Q에 따라 증가 (임펠러 속도↑)</span><br><br>
+        NPSHR ≈ k · Q<sup>1.5~2</sup><br>
+        <span class="comment">// k: 펌프 형상 계수</span>
+      </div>
+    </div>
+    <div class="formula-block" style="border-left-color:var(--green)">
+      <div class="label" style="color:var(--green);">NPSHA — Available (시스템 계산값)</div>
+      <div class="formula" style="font-size:13px">
+        <span class="comment">// 설치 환경에서 실제 제공 가능한 수두</span><br>
+        <span class="comment">// 설계자가 계산·확보해야 함</span><br><br>
+        NPSHA = (P₀ - P_sat) / (ρg) + z_s - h_f<br>
+        <span class="comment">// P₀: 리저버 액면 압력 [Pa]</span><br>
+        <span class="comment">// P_sat: 펌프 흡입부 유동 냉매의 국부 액온 기준 포화압 P_sat(T_inlet) [Pa]</span><br>
+        <span class="comment">// z_s: 액면~펌프 높이차 [m] (흡입: -, 압입: +)</span><br>
+        <span class="comment">// h_f: 흡입 배관 마찰손실 [m]</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">3-3. NPSHA 계산식 전개</h3>
+  <div class="formula-block">
+    <div class="label">Bernoulli 기반 NPSHA 유도</div>
+    <div class="formula">
+      <span class="comment">// 탱크 수면(1점) → 펌프 흡입 플랜지(2점) Bernoulli 적용</span><br><br>
+      P₁/(ρg) + z₁ + V₁²/(2g) = P₂/(ρg) + z₂ + V₂²/(2g) + h_f<br><br>
+      <span class="comment">// V₁ ≈ 0 (탱크 수면), P₁ = P₀ (절대압)</span><br><br>
+      P₂/(ρg) = P₀/(ρg) + (z₁ - z₂) - V₂²/(2g) - h_f<br><br>
+      <span class="comment">// NPSHA = (P₂ - P_sat(T_inlet))/(ρg) + V₂²/(2g) 로 정의 시:</span><br><br>
+      <strong style="color:var(--green)">NPSHA = (P₀ - P_sat(T_inlet))/(ρg) + z_s - h_f</strong><br>
+      <span class="comment">// z_s = z₁ - z₂ (리저버 액면이 펌프보다 높으면 양수)</span><br>
+      <span class="comment">// P_sat는 흡입부 국부 액온 기준 (시스템 평균온도 아님)</span>
+    </div>
+  </div>
+
+  <div class="formula-block">
+    <div class="label">NPSH 여유도 (Margin) 기준</div>
+    <div class="formula">
+      NPSHA &gt; NPSHR + Margin<br><br>
+      <span class="comment">// 권장 Margin:</span><br>
+      <span class="comment">// 일반 수냉 :  0.5 ~ 1.0 m</span><br>
+      <span class="comment">// 냉매 루프  :  1.5 ~ 3.0 m  (증기압 민감도 高)</span><br>
+      <span class="comment">// 두상 루프  :  Subcooling 3~8°C 동시 확보 권장</span>
+    </div>
+  </div>
+
+  <h3 class="sub">3-4. 대상 냉매별 포화 증기압 vs 온도</h3>
+  <p class="body">NPSHA 계산에서 P_sat는 <strong>펌프 흡입부 유동 액의 국부 온도</strong>의 함수입니다 (CoolProp 7.2.0 EOS 기준).</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>온도 [°C]</th>
+          <th>R-1336mzz(E) [bar abs]</th>
+          <th>R-1233zd(E) [bar abs]</th>
+          <th>R-515B [bar abs]</th>
+          <th>영향 포인트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>20</td>
+          <td>1.62</td>
+          <td>1.08</td>
+          <td>4.27</td>
+          <td class="good">R-1233zd(E) NPSHA 가장 유리</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>2.30</td>
+          <td>1.55</td>
+          <td>5.78</td>
+          <td class="warn">R-515B 흡입압 확보 주의</td>
+        </tr>
+        <tr>
+          <td>40</td>
+          <td>3.18</td>
+          <td>2.16</td>
+          <td>7.67</td>
+          <td class="warn">R-515B·1336mzz(E) 가압 운전 가정</td>
+        </tr>
+        <tr>
+          <td>50</td>
+          <td>4.30</td>
+          <td>2.93</td>
+          <td>9.97</td>
+          <td class="bad">R-515B NPSHA 부족 위험</td>
+        </tr>
+        <tr>
+          <td>60</td>
+          <td>5.70</td>
+          <td>3.91</td>
+          <td>12.77</td>
+          <td class="bad">모든 냉매 흡입 여유도 검토 필수</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">3-4b. 포화선 기울기 dT/dP [K/bar]</h3>
+  <p class="body">포화선 기울기 dT/dP는 <strong>압력 마진 ↔ 과냉도(ΔT) 환산</strong>의 핵심 계수입니다. 값이 작을수록(P-T 곡선이 가파를수록) 같은 과냉을 얻는 데 더 큰 압력 마진이 필요합니다.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>온도 [°C]</th>
+          <th>R-1336mzz(E)</th>
+          <th>R-1233zd(E)</th>
+          <th>R-515B</th>
+          <th>해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>20</td>
+          <td>16.90</td>
+          <td>24.83</td>
+          <td>7.45</td>
+          <td class="good">R-1233zd(E) 과냉 환산 가장 용이</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>12.88</td>
+          <td>18.77</td>
+          <td>5.93</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>40</td>
+          <td>10.04</td>
+          <td>14.53</td>
+          <td>4.80</td>
+          <td class="warn">R-515B 같은 ΔT에 ~3배 압력 필요</td>
+        </tr>
+        <tr>
+          <td>50</td>
+          <td>7.98</td>
+          <td>11.47</td>
+          <td>3.94</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>60</td>
+          <td>6.44</td>
+          <td>9.22</td>
+          <td>3.27</td>
+          <td class="bad">고온일수록 곡선 가팔라짐</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 dT/dP 활용 — 과냉도 ↔ 압력 마진 환산</strong><br>
+    5K 과냉 확보에 필요한 압력 마진 (40°C): R-1233zd(E) 0.34 bar (정압두 환산 ~2.9 m), R-1336mzz(E) 0.50 bar (~4.0 m), R-515B 1.04 bar (~9.5 m). R-515B는 P-T 곡선이 가팔라 정압두만으로 과냉 확보가 현실적으로 어렵습니다.
+  </div>
+
+  <h3 class="sub">3-4c. 냉매 온도와 NPSH의 관계 (NPSHA ↓ vs NPSHR ↓)</h3>
+  <p class="body">온도가 오르면 NPSHA와 NPSHR이 <strong>모두 감소</strong>하지만 방향과 크기가 달라, 순효과는 캐비테이션 여유 악화입니다. 두 메커니즘을 분리해 봅니다.</p>
+
+  <div class="two-col">
+    <div class="formula-block" style="border-left-color:var(--red)">
+      <div class="label" style="color:var(--red);">온도 ↑ → NPSHA ↓ (지배적)</div>
+      <div class="formula" style="font-size:12.5px">
+        NPSHA = (P₀ − P_sat(T)) / (ρg) + z_s − h_f<br><br>
+        <span class="comment">// 밀폐 루프(리저버 2상)에서 P₀ = P_sat(T_res)</span><br>
+        <span class="comment">// 고온일수록 P-T 곡선이 가팔라짐(dT/dP↓)</span><br>
+        <span class="comment">// → 흡입부 微압력강하·열침투가 더 쉽게 flash 유발</span><br>
+        <span class="comment">// P₀ 고정형이면 P_sat 급증으로 (P₀−P_sat) 직접 감소</span><br>
+        <span class="comment">// 부수적으로 ρ도 감소(분모↓) → 2차 효과</span>
+      </div>
+    </div>
+    <div class="formula-block" style="border-left-color:var(--green)">
+      <div class="label" style="color:var(--green);">온도 ↑ → NPSHR ↓ (열역학적 억제)</div>
+      <div class="formula" style="font-size:12.5px">
+        <span class="comment">// 기포 생성에 기화 잠열 필요 → 국부 온도 강하</span><br>
+        <span class="comment">// → 그 지점 P_sat도 하강 → 기화 자기억제(self-suppression)</span><br><br>
+        ΔNPSH<span style="font-size:11px">thermal</span> ∝ (ρ_v/ρ_l) · (L / c_p,l) 관련 항<br><br>
+        <span class="comment">// 고온 → 증기밀도 ρ_v 급증 → 억제 강해짐</span><br>
+        <span class="comment">// 냉매: ρ_v 높고 L 작아 효과 큼 (물은 거의 0)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>온도 ↑ 시 방향</th>
+          <th>원인</th>
+          <th>크기</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NPSHA (시스템 제공)</td>
+          <td class="bad">감소 ↓↓</td>
+          <td>P_sat 급증, dT/dP 가팔라짐</td>
+          <td class="bad">큼 (지배적)</td>
+        </tr>
+        <tr>
+          <td>NPSHR (펌프 요구)</td>
+          <td class="good">감소 ↓</td>
+          <td>기화 잠열에 의한 자기억제</td>
+          <td class="warn">보조적 (물성 의존)</td>
+        </tr>
+        <tr>
+          <td>여유도 (NPSHA−NPSHR)</td>
+          <td class="bad">순감소 ↓</td>
+          <td>NPSHA 감소폭 ≫ NPSHR 감소폭</td>
+          <td class="bad">고온일수록 악화</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 증기밀도비가 NPSHR 억제를 좌우 (R-1233zd(E) 예시)</strong><br>
+    ρ_v/ρ_l: 20°C 0.0048 → 40°C 0.0095 → 60°C 0.0177로 고온에서 약 4배 증가합니다. 같은 부피 기포를 만드는 데 더 많은 액이 기화해야 하므로 잠열 흡수가 커져 NPSHR 억제가 강화됩니다. 다만 이 억제는 카탈로그 NPSHR(통상 냉수 기준 안전측)에 이미 마진으로 깔려 있고, 부분부하·과도상태에서 보장되지 않으므로 <strong>설계에서 적극 기대면 위험</strong>합니다.
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠️ 실무 결론</strong><br>
+    순효과는 <strong>고온일수록 캐비테이션 여유 악화</strong>입니다. NPSHR의 열역학적 억제는 "있으면 좋은 보너스 마진"으로만 보고, 설계 여유는 NPSHA 쪽(정압두 + Subcooling)으로 확보합니다. 펌프 흡입부 온도는 충분한 Subcooling으로 가능한 낮게 유지하는 것이 정석입니다.
+  </div>
+
+  <h3 class="sub">3-5. Subcooling과 NPSH의 관계 (Two-phase Loop)</h3>
+  <div class="formula-block">
+    <div class="label">Subcooling이 NPSHA에 미치는 효과</div>
+    <div class="formula">
+      NPSHA<span style="font-size:11px">_with_SC</span> = NPSHA<span style="font-size:11px">_base</span> + ΔT<span style="font-size:11px">_SC</span> / (dT/dP)<span style="font-size:11px">sat</span> · 1/(ρg)<br><br>
+      <span class="comment">// ΔT_SC: Subcooling 정도 [K]</span><br>
+      <span class="comment">// (dT/dP)_sat: Clausius-Clapeyron 기울기 [K/Pa]</span><br><br>
+      <span class="comment">// 단순 근사: Subcooling 1°C → 압력 마진 = 1/(dT/dP)_sat</span><br>
+      <span class="comment">// R-1336mzz(E) @ 35°C: dT/dP=11.3 K/bar → 1°C SC ≈ 0.088 bar ≈ +0.69 m NPSHA</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 두상 루프 Subcooling 설계 지침</strong><br>
+    냉매가 펌프 입구에서 <strong>순액(subcooled liquid)</strong> 상태임을 보장해야 합니다. 일반적으로 펌프 흡입부 직전에 3~8°C Subcooling을 확보하고, 배관 열침투와 압력강하에 의한 flash 발생 여부를 검증합니다. Ledinegg 불안정 해석 시 NPSH 여유도와 Subcooling margin을 함께 검토합니다.
+  </div>
+
+  <h3 class="sub">3-6. Ledinegg 불안정과 펌프 설계 연계</h3>
+  <div class="formula-block">
+    <div class="label">Ledinegg 불안정 조건</div>
+    <div class="formula">
+      불안정 발생 조건:<br>
+      (∂ΔP<span style="font-size:11px">_channel</span>/∂G) &lt; (∂ΔP<span style="font-size:11px">_external</span>/∂G)<br><br>
+      <span class="comment">// ΔP_channel: 채널 내부 압력강하 (유량 G의 함수)</span><br>
+      <span class="comment">// ΔP_external: 펌프 제공 압력 (H-Q 곡선의 역수 관계)</span><br><br>
+      <span class="comment">// 펌프 H-Q 곡선이 충분히 가파를수록 (∂H/∂Q &lt; 0 크면) 안정</span><br>
+      <span class="comment">// 평탄한 H-Q 곡선 → 불안정 위험 증가</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="driver">
+  <div class="section-header">
+    <span class="section-num">SECTION 04</span>
+    <h2>VFD / BLDC 드라이버 및 주파수 측정</h2>
+  </div>
+
+  <p class="body">냉매 펌프의 유량·양정을 가변 제어하기 위해 VFD(Variable Frequency Drive) 또는 BLDC(Brushless DC) 드라이버가 사용됩니다. 두 방식 모두 친화 법칙(Affinity Laws)을 기반으로 에너지를 절감합니다.</p>
+
+  <h3 class="sub">4-1. VFD vs BLDC 드라이버 비교</h3>
+  <div class="driver-grid">
+    <div class="driver-card">
+      <div class="driver-head" style="background:rgba(0,168,232,.1); color:var(--accent1);">
+        ⚡ VFD (Variable Frequency Drive)
+      </div>
+      <div class="driver-body">
+        <ul>
+          <li>AC 유도전동기(Induction Motor)의 입력 주파수를 변환하여 회전수 제어</li>
+          <li>정류(AC→DC) → 인버터(DC→가변 AC) 구성</li>
+          <li>PWM(Pulse Width Modulation)으로 출력 주파수·전압 동시 제어</li>
+          <li>대용량(수 kW~수백 kW) 적용에 유리</li>
+          <li>기존 AC 모터 펌프에 후치 적용 가능</li>
+          <li>출력 주파수 = 모터 회전수 직접 결정 (slip 보정 필요)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="driver-card">
+      <div class="driver-head" style="background:rgba(188,140,255,.1); color:var(--purple);">
+        🔵 BLDC 드라이버 (Brushless DC)
+      </div>
+      <div class="driver-body">
+        <ul>
+          <li>영구자석 동기전동기(PMSM)를 전자식 정류로 구동</li>
+          <li>홀센서 또는 센서리스(Back-EMF)로 회전자 위치 파악</li>
+          <li>3상 인버터로 각 상 순차 스위칭 → 회전 자기장 생성</li>
+          <li>소~중용량(수십 W~수 kW) 냉매 펌프에 최적</li>
+          <li>브러시 없음 → 장수명, 윤활 불필요 → 냉매 환경 적합</li>
+          <li>응답속도 빠름, 효율 높음 (η ≈ 85~95%)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">4-2. VFD 핵심 수식</h3>
+
+  <div class="formula-block">
+    <div class="label">V/f 제어 (일정 자속 조건)</div>
+    <div class="formula">
+      V / f = 일정 (V/Hz 비 유지)<br><br>
+      <span class="comment">// V: 출력 전압 [V], f: 출력 주파수 [Hz]</span><br>
+      <span class="comment">// 자속 φ ∝ V/f → 일정하게 유지하면 토크 손실 없음</span><br><br>
+      동기속도: N_s = 120 · f / P<br>
+      <span class="comment">// P: 극수(pole), f: 주파수 [Hz], N_s: 동기속도 [rpm]</span><br><br>
+      실회전수: N = N_s · (1 - s) = 120f/P · (1 - s)<br>
+      <span class="comment">// s: slip율 (0.02~0.05 for 유도전동기)</span>
+    </div>
+  </div>
+
+  <div class="formula-block">
+    <div class="label">친화 법칙 적용 — 주파수 기반</div>
+    <div class="formula">
+      Q₂ = Q₁ · (f₂/f₁)<br>
+      H₂ = H₁ · (f₂/f₁)²<br>
+      P₂ = P₁ · (f₂/f₁)³<br><br>
+      <span class="comment">// 예: f₁=60Hz → f₂=48Hz (80% 감속)</span><br>
+      <span class="comment">// Q₂ = 0.80·Q₁, H₂ = 0.64·H₁, P₂ = 0.512·P₁</span><br>
+      <span class="comment">// 동력 48.8% 절감 효과</span>
+    </div>
+  </div>
+
+  <h3 class="sub">4-3. BLDC 드라이버 제어 원리</h3>
+  <div class="formula-block">
+    <div class="label">Back-EMF 기반 센서리스 제어</div>
+    <div class="formula">
+      E_back = K_e · ω<br>
+      <span class="comment">// K_e: 역기전력 상수 [V·s/rad], ω: 전기적 각속도 [rad/s]</span><br><br>
+      전기적 주파수: f_e = ω_e / (2π) = (P/2) · N / 60<br>
+      <span class="comment">// P: 극수, N: 기계적 회전수 [rpm]</span><br><br>
+      기계적 회전수: N [rpm] = 60 · f_e / (P/2)<br>
+      <span class="comment">// f_e: 전기적 주파수 [Hz]</span>
+    </div>
+  </div>
+
+  <h3 class="sub">4-4. 주파수 측정 기능 (핵심)</h3>
+  <p class="body">드라이버는 모터의 실제 회전 주파수를 실시간으로 측정하여 속도 피드백, 이상 감지, 보호 동작에 활용합니다. 측정 방식은 크게 4가지입니다.</p>
+
+  <div class="freq-methods">
+    <div class="freq-card">
+      <h4>① 홀 센서 (Hall Sensor)</h4>
+      <p>로터 자석이 지나갈 때 홀 소자에서 발생하는 펄스 신호를 계수. 6개 펄스/전기 주기 (3상 × 2). 절대 위치 정보 제공. 센서 배선 필요.</p>
+      <div class="badge">f = 펄스수 / (P × t)</div>
+    </div>
+    <div class="freq-card">
+      <h4>② Back-EMF 제로크로싱</h4>
+      <p>비통전 상(phase)의 역기전력 파형이 중성점 전압을 교차하는 순간(Zero Crossing)을 검출. 센서리스. 저속에서 신호 약화. 냉매 캔드모터에 적합.</p>
+      <div class="badge">f_e = 1 / T_ZC (전기적)</div>
+    </div>
+    <div class="freq-card">
+      <h4>③ 엔코더 (Encoder)</h4>
+      <p>광학 또는 자기 엔코더로 고해상도 위치/속도 계측. PPR(Pulse per Revolution) 기준. 정밀 속도 제어에 사용. 냉매 밀폐 환경에서 설치 어려움.</p>
+      <div class="badge">N = (펄스수/PPR) × 60/t</div>
+    </div>
+    <div class="freq-card">
+      <h4>④ 전류 고조파 분석 (MCSA)</h4>
+      <p>모터 공급 전류의 FFT 분석으로 회전 주파수 및 슬롯 고조파 추출. 외부 센서 불필요. 이상 감지(베어링 결함, 임펠러 불균형)까지 가능.</p>
+      <div class="badge">f_rot = f_e / (P/2)</div>
+    </div>
+  </div>
+
+  <h3 class="sub">4-5. 측정 주파수의 활용</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>활용 목적</th>
+          <th>측정 주파수</th>
+          <th>계산/처리</th>
+          <th>결과</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>속도 피드백 제어</td>
+          <td>f_e (전기적)</td>
+          <td>N = 60·f_e/(P/2)</td>
+          <td class="good">목표 RPM 추종</td>
+        </tr>
+        <tr>
+          <td>유량 추정 (간접)</td>
+          <td>f_e</td>
+          <td>Q ≈ Q_rated × (N/N_rated)</td>
+          <td class="good">유량계 없이 추정 가능</td>
+        </tr>
+        <tr>
+          <td>양정 추정 (간접)</td>
+          <td>f_e + I (전류)</td>
+          <td>H ≈ H_rated × (N/N_rated)²</td>
+          <td class="warn">압력계 대체 (근사)</td>
+        </tr>
+        <tr>
+          <td>캐비테이션 감지</td>
+          <td>진동 주파수</td>
+          <td>FFT → 3~8 kHz 스파이크 감지</td>
+          <td class="warn">보호 감속 트리거</td>
+        </tr>
+        <tr>
+          <td>베어링 이상 감지</td>
+          <td>전류 고조파 (MCSA)</td>
+          <td>f_bearing = f_e · Z (Z: 볼 수)</td>
+          <td class="warn">예지 보전</td>
+        </tr>
+        <tr>
+          <td>과속/저속 보호</td>
+          <td>f_e</td>
+          <td>임계값 비교</td>
+          <td class="bad">보호 정지</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">4-6. 냉각 시스템 펌프 제어 전략</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>정압 제어 (Constant Pressure)</h3>
+      <p>펌프 차압을 일정하게 유지. 복수 부하 분기 시 각 분기 유량이 자동 배분. 냉매 루프 다채널 구성에 적합. ΔP_set → 드라이버 속도 조절.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💧</div>
+      <h3>정유량 제어 (Constant Flow)</h3>
+      <p>유량 센서(또는 주파수 추정) 피드백으로 목표 유량 유지. 단일 부하 회로, 정밀 열전달 실험용. 배관 저항 변화 시 자동 보상.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌡️</div>
+      <h3>ΔT 제어 (Temperature Diff.)</h3>
+      <p>공급/회수 온도차(ΔT)를 목표값으로 제어. 부하가 증가하면 ΔT 증가 → 펌프 속도 증가. 에너지 효율과 냉각 성능 동시 최적화.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">4-7. BLDC 주파수 측정 개념도 (Back-EMF 제로크로싱)</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">BACK-EMF ZERO CROSSING DETECTION (3상 BLDC)</div>
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+      <rect x="10" y="10" width="680" height="200" fill="#161b22" rx="8"/>
+      <line x1="10" y1="110" x2="690" y2="110" stroke="#2a3340" stroke-width="1"/>
+
+      <path d="M 30,110 Q 70,20 110,110 Q 150,200 190,110 Q 230,20 270,110 Q 310,200 350,110 Q 390,20 430,110 Q 470,200 510,110 Q 550,20 590,110 Q 620,200 650,150"
+        fill="none" stroke="#00a8e8" stroke-width="2"/>
+
+      <path d="M 30,170 Q 70,110 110,50 Q 150,110 190,170 Q 230,110 270,50 Q 310,110 350,170 Q 390,110 430,50 Q 470,110 510,170 Q 550,110 590,50 Q 630,110 660,170"
+        fill="none" stroke="#4ecdc4" stroke-width="2"/>
+
+      <path d="M 30,50 Q 70,110 110,170 Q 150,110 190,50 Q 230,110 270,170 Q 310,110 350,50 Q 390,110 430,170 Q 470,110 510,50 Q 550,110 590,170 Q 630,110 660,50"
+        fill="none" stroke="#f7c59f" stroke-width="2"/>
+
+      <circle cx="110" cy="110" r="5" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+      <circle cx="270" cy="110" r="5" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+      <circle cx="430" cy="110" r="5" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+      <circle cx="590" cy="110" r="5" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+
+      <line x1="110" y1="30" x2="270" y2="30" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4,2"/>
+      <line x1="110" y1="26" x2="110" y2="34" stroke="#ff6b6b" stroke-width="1.5"/>
+      <line x1="270" y1="26" x2="270" y2="34" stroke="#ff6b6b" stroke-width="1.5"/>
+      <text x="190" y="22" fill="#ff6b6b" font-size="11" text-anchor="middle" font-family="JetBrains Mono,monospace">T_e (전기 주기)</text>
+
+      <text x="530" y="35" fill="#a8e6cf" font-size="11" font-family="JetBrains Mono,monospace">f_e = 1/T_e</text>
+      <text x="530" y="50" fill="#a8e6cf" font-size="11" font-family="JetBrains Mono,monospace">N = 60·f_e/(P/2)</text>
+
+      <line x1="30" y1="185" x2="55" y2="185" stroke="#00a8e8" stroke-width="2"/>
+      <text x="60" y="189" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">U상 BEMF</text>
+      <line x1="150" y1="185" x2="175" y2="185" stroke="#4ecdc4" stroke-width="2"/>
+      <text x="180" y="189" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">V상 BEMF</text>
+      <line x1="270" y1="185" x2="295" y2="185" stroke="#f7c59f" stroke-width="2"/>
+      <text x="300" y="189" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">W상 BEMF</text>
+      <circle cx="400" cy="185" r="5" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+      <text x="410" y="189" fill="#e6edf3" font-size="11" font-family="Noto Sans KR,sans-serif">Zero Crossing 검출점</text>
+    </svg>
+  </div>
+
+  <div class="formula-block">
+    <div class="label">주파수 → 회전수 → 유량 추정 체인</div>
+    <div class="formula">
+      <span style="color:var(--red)">Zero Crossing 간격 T_ZC 측정</span><br>
+      → <span style="color:var(--yellow)">전기적 주기: T_e = 2 × T_ZC</span><br>
+      → <span style="color:var(--accent2)">전기적 주파수: f_e = 1/T_e [Hz]</span><br>
+      → <span style="color:var(--accent1)">기계적 회전수: N = 60 · f_e / (P/2) [rpm]</span><br>
+      → <span style="color:var(--green)">유량 추정: Q_est = Q_rated × (N/N_rated) [L/min]</span><br><br>
+      <span class="comment">// 예: 8극 BLDC, T_ZC = 2 ms</span><br>
+      <span class="comment">// T_e = 4 ms, f_e = 250 Hz</span><br>
+      <span class="comment">// N = 60 × 250 / 4 = 3,750 rpm</span>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠️ 캔드모터 펌프의 주파수 측정 특이사항</strong><br>
+    냉매 환경의 캔드모터 펌프는 홀 센서 배선이 밀폐캔 내부에 위치하거나 아예 없는 경우가 많습니다. 이때 <strong>Back-EMF 센서리스</strong> 방식이 주로 채택되며, 저속(~300 rpm 이하)에서 Back-EMF 크기가 감소하여 검출 신뢰성이 낮아집니다. 스타트업 시퀀스에서 강제 정류(open-loop) → BEMF 검출 전환 로직이 필요합니다.
+  </div>
+
+  <div class="info-box">
+    <strong>💡 VFD 주파수 출력 신호 (아날로그/디지털)</strong><br>
+    VFD는 출력 주파수를 <strong>4~20 mA 아날로그</strong> 또는 <strong>RS-485(Modbus), CANopen, EtherCAT</strong> 디지털 통신으로 외부 제어기(PLC, DAQ)에 전달합니다. 실험 리그에서는 VFD 출력 주파수 레지스터를 직접 Polling하여 유량을 간접 계산하는 방법이 압력차 방식 대비 구성이 간단합니다.
+  </div>
+
+</section>
+
+<section class="section" id="spec-guide">
+  <div class="section-header">
+    <span class="section-num">SECTION 05</span>
+    <h2>고압·저점도 냉매 루프 펌프 선정 실무 (15 bar / 2 bar ΔP)</h2>
+  </div>
+
+  <p class="body">최대 시스템 내압 15 bar, 펌프 요구 차압 2 bar(양정 약 15~17 m)를 요구하는 병렬 2상 냉각 루프에서는 냉매의 <strong>낮은 점도</strong>와 <strong>가혹한 캐비테이션 조건</strong>을 극복하기 위한 특수 설계와 세팅이 요구됩니다.</p>
+
+  <h3 class="sub">5-1. 저점도 냉매의 한계와 펌프 대응 설계</h3>
+  <p class="body">R-1336mzz(E) 등 차세대 냉매는 동점도가 물의 1/5 이하 수준으로 매우 낮습니다. 이는 두 가지 치명적인 설계 제약을 낳습니다.</p>
+  
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">💧</div>
+      <h3>내부 간극 누설 (Volumetric Slip)</h3>
+      <p>점도가 낮아 펌프 내부의 고압부에서 저압부로 역류하는 누설량이 급증합니다. 기어 펌프 같은 용적형은 2 bar 차압 형성 시 슬립량이 전체 유량의 상당 부분을 차지해 송출 효율이 급감하므로 원심 펌프 적용이 강제됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>무윤활 베어링 (Bearing Material)</h3>
+      <p>캔드 모터나 Mag-drive 펌프는 작동 유체(냉매) 자체로 슬리브 베어링을 윤활해야 합니다. 윤활막(Film) 형성이 어려운 저점도 환경이므로, 마찰 계수가 극히 낮고 내마모성이 뛰어난 <strong>SiC(탄화규소)</strong> 또는 <strong>특수 카본/PTFE 복합재</strong> 베어링이 필수입니다.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">5-2. 펌프 고유 필요 흡입 수두(NPSHR) 저감 기술</h3>
+  <p class="body">시스템이 제공하는 NPSHA가 부족한 2상 루프에서는 펌프 자체의 NPSHR을 구조적, 운전적으로 낮추는 접근이 병행되어야 합니다.</p>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-body">
+        <strong>인듀서(Inducer) 부착 (구조적 저감):</strong>
+        <br>메인 원심 임펠러 바로 앞단에 축류형(Axial) 날개인 인듀서를 장착합니다. 인듀서는 캐비테이션 내성이 극히 뛰어나며, 흡입된 유체를 살짝 가압(ΔP 상승)하여 메인 임펠러 입구로 밀어줍니다. 이를 통해 펌프 전체의 <strong>NPSHR을 1/2 ~ 1/3 수준으로 극적으로 낮출 수 있습니다.</strong>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <strong>양흡입 임펠러(Double Suction) 적용 (대유량 500~1000 LPM):</strong>
+        <br>대유량 조건에서는 유체가 임펠러 눈(Eye)으로 들어올 때의 유속이 빨라져 압력 강하가 커집니다. 유체가 양쪽에서 들어오는 양흡입 구조를 채택하면, 입구 단면적이 2배가 되어 유속이 절반으로 줄고, 베르누이 효과에 의한 동압 손실이 감소하여 NPSHR이 크게 낮아집니다.
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <strong>저속 운전 + 대구경 임펠러 (세팅적 저감):</strong>
+        <br>NPSHR은 펌프 회전수의 제곱(N²)에 비례하여 급격히 증가합니다. 동일한 2 bar 차압을 낼 때, '작은 펌프를 고속으로 돌리는 것'보다 <strong>'한 체급 큰(대구경 임펠러) 펌프를 VFD/BLDC로 저속(Low RPM) 운전'</strong>하는 것이 NPSHR 확보에 압도적으로 유리합니다.
+      </div>
+    </li>
+  </ul>
+
+  <h3 class="sub">5-3. 유량 대역별 최종 펌프 선정 기준</h3>
+
+  <div class="driver-grid">
+    <div class="driver-card" style="border-top: 3px solid var(--accent2);">
+      <div class="driver-head">
+        🔵 소유량 대역 (1 ~ 15 LPM)
+      </div>
+      <div class="driver-body">
+        <ul>
+          <li><strong>추천 방식:</strong> 금속 하우징 마그네틱 드라이브 원심 펌프</li>
+          <li><strong>시스템 내압:</strong> SUS 316 계열 용접 케이싱 적용 (15 bar 설계)</li>
+          <li><strong>제어 및 성능:</strong> BLDC 모터 적용. 소유량에서 2 bar 차압을 위해 고속 회전이 불가피하므로, 펌프 입구 직관부를 충분히 확보하고 Subcooling을 엄격히 관리해야 함.</li>
+          <li><strong>안정성:</strong> 병렬 배관 모델에서 저항 증가 시 유량이 낮아지는 역산 로직에 대응하기 위해, 임펠러 설계가 가파른 H-Q 특성을 갖도록 선정.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="driver-card" style="border-top: 3px solid var(--accent1);">
+      <div class="driver-head">
+        ⚡ 대유량 대역 (500 ~ 1000 LPM)
+      </div>
+      <div class="driver-body">
+        <ul>
+          <li><strong>추천 방식:</strong> 인듀서(Inducer)가 장착된 캔드 모터 원심 펌프</li>
+          <li><strong>밀폐 및 내압:</strong> 고압 대유량 누설 방지를 위한 Hermetic Sealing (15 bar 설계)</li>
+          <li><strong>NPSHR 저감:</strong> 1000 LPM의 대유량이 임펠러를 통과할 때의 기화를 막기 위해 양흡입(Double Suction) 구조나 인듀서 적용 필수.</li>
+          <li><strong>운전 세팅:</strong> 펌프 체급을 높이고 VFD를 통한 저속 운전(Rated RPM의 60~80% 대역)으로 세팅하여 NPSHR을 최소화하며 2 bar 차압을 유지.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 시스템 설계 요약</strong><br>
+    요구 차압 2 bar와 내압 15 bar 환경에서는 펌프 하우징의 기계적 강도뿐만 아니라, 저점도로 인한 베어링 윤활 문제와 NPSHR 관리가 펌프 생존을 좌우합니다. 펌프 제조사에 스펙을 요구할 때 단순히 유량과 양정만 제시하지 말고, <strong>"작동 유체 동점도 0.2 mm²/s 조건의 베어링 재질 보증"</strong>과 <strong>"인듀서 적용 또는 저속 운전을 통한 저(Low) NPSHR 특성"</strong>을 명시적으로 요구해야 합니다.
+  </div>
+</section>
+
+</main>
+
+<footer style="margin-top:4rem; padding:2rem; border-top:1px solid var(--border); text-align:center; color:var(--text2); font-size:12px;">
+  <div style="font-family:var(--mono); letter-spacing:.08em; margin-bottom:.4rem; color:var(--accent2);">LG Electronics · ES연구소 · 기술 교육자료</div>
+  Two-phase Liquid Cooling System — 냉매용 펌프 기술 가이드 · 2025
+</footer>
+
+</body>
+</html>
